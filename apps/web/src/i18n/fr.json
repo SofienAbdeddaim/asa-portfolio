@@ -191,6 +191,7 @@
       "uptime": "depuis quand je code",
       "projects": "mes projets perso",
       "hire": "la bonne commande",
+      "xray": "voir comment ce site est construit",
       "clear": "vider l'écran",
       "exit": "fermer le terminal"
     },
@@ -208,10 +209,45 @@
       "coffee": "418 : je suis une théière.",
       "vim": "Pour quitter : :q (on compatit).",
       "ngServe": "✔ Compilé. Ce site tourne déjà, vous êtes dessus."
-    }
+    },
+    "xray": "Rayons X activés."
   },
   "console": {
     "hello": "Vous lisez la console ? On devrait se parler.",
     "hint": "Ouvrez la palette (Ctrl+K ou ⌘K) et tapez help."
+  },
+  "xray": {
+    "open": "Rayons X : voir comment ce site est construit",
+    "title": "Rayons X",
+    "close": "Fermer",
+    "lead": "Chaque page est faite de trois couches. Les voici séparées.",
+    "decision": "La décision écrite",
+    "parts": {
+      "intro": "présentation",
+      "button": "bouton",
+      "facts": "chiffres"
+    },
+    "layers": {
+      "content": {
+        "name": "Contenu",
+        "text": "Les textes et les chiffres viennent d'une base de données. Je les modifie depuis mon espace privé, sans toucher au code.",
+        "stack": "NestJS · MongoDB · back-office"
+      },
+      "components": {
+        "name": "Composants",
+        "text": "La page est un assemblage de briques Angular. Chaque brique ne se charge qu'au moment où on la voit, donc le navigateur est 3 fois moins bloqué à l'ouverture.",
+        "stack": "Angular · @defer · incremental hydration"
+      },
+      "design": {
+        "name": "Design",
+        "text": "Une palette, trois polices, un thème clair et un sombre. La mise en page se retourne d'elle-même pour l'arabe.",
+        "stack": "Tailwind CSS · logical properties (RTL)"
+      }
+    },
+    "proof": {
+      "tests": "tests automatiques",
+      "languages": "langues, dont l'arabe",
+      "decisions": "choix techniques écrits"
+    }
   }
 }

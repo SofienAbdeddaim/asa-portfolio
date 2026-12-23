@@ -191,6 +191,7 @@
       "uptime": "how long I've been coding",
       "projects": "my side projects",
       "hire": "the right command",
+      "xray": "see how this site is built",
       "clear": "clear the screen",
       "exit": "close the terminal"
     },
@@ -208,10 +209,45 @@
       "coffee": "418: I'm a teapot.",
       "vim": "To quit: :q (we feel you).",
       "ngServe": "✔ Compiled. This site is already running, you're on it."
-    }
+    },
+    "xray": "X-ray on."
   },
   "console": {
     "hello": "Reading the console? We should talk.",
     "hint": "Open the palette (Ctrl+K or ⌘K) and type help."
+  },
+  "xray": {
+    "open": "X-ray: see how this site is built",
+    "title": "X-ray",
+    "close": "Close",
+    "lead": "Every page is made of three layers. Here they are, pulled apart.",
+    "decision": "The written decision",
+    "parts": {
+      "intro": "intro",
+      "button": "button",
+      "facts": "figures"
+    },
+    "layers": {
+      "content": {
+        "name": "Content",
+        "text": "Texts and figures come from a database. I edit them from my private back-office, without touching the code.",
+        "stack": "NestJS · MongoDB · back-office"
+      },
+      "components": {
+        "name": "Components",
+        "text": "The page is assembled from Angular building blocks. Each block loads only when it comes into view, so the browser is blocked three times less at start-up.",
+        "stack": "Angular · @defer · incremental hydration"
+      },
+      "design": {
+        "name": "Design",
+        "text": "One palette, three typefaces, a light and a dark theme. The layout mirrors itself for Arabic.",
+        "stack": "Tailwind CSS · logical properties (RTL)"
+      }
+    },
+    "proof": {
+      "tests": "automated tests",
+      "languages": "languages, including Arabic",
+      "decisions": "written technical decisions"
+    }
   }
 }

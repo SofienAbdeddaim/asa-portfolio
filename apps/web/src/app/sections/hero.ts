@@ -15,6 +15,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { Experience, Locale, Profile } from '@asa/shared';
 import { resolveLocalized } from '@asa/shared';
+import { heroFacts, type HeroFact } from '../core/hero-facts';
 import { LocalizedPipe } from '../core/localized.pipe';
 import { markdownToText } from '../core/markdown-text';
 import { prefersReducedMotion } from '../core/motion';
@@ -23,18 +24,12 @@ import { Button } from '../shared/ui/button';
 import { Icon } from '../shared/ui/icon';
 
 const ARABIC_SCRIPT = /[\u0600-\u06FF]/;
-const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const COUNT_DELAY = 600;
 const COUNT_DURATION = 1400;
 /** Living name: how far (px) the pointer reaches, and the weight range it sweeps. */
 const NAME_REACH = 170;
 const NAME_LIGHT = 480;
 const NAME_HEAVY = 850;
-
-interface Fact {
-  key: string;
-  value: number;
-}
 
 @Component({
   selector: 'app-hero',
@@ -165,17 +160,7 @@ export class Hero {
   });
 
   /** Figures computed from the published experience, so they never drift from the content. */
-  protected readonly facts = computed<Fact[]>(() => {
-    const items = this.experiences();
-    if (!items.length) return [];
-    const first = Math.min(...items.map((item) => Date.parse(item.startDate)));
-    const years = Math.floor((Date.now() - first) / YEAR_MS);
-    return [
-      { key: 'years', value: years },
-      { key: 'missions', value: items.length },
-      { key: 'tech', value: new Set(items.flatMap((item) => item.technologies)).size },
-    ].filter((fact) => fact.value > 0);
-  });
+  protected readonly facts = computed<HeroFact[]>(() => heroFacts(this.experiences()));
 
   protected readonly current = computed(() =>
     this.experiences().find((item) => item.current || !item.endDate),

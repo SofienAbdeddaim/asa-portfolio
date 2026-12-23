@@ -5,6 +5,7 @@ import { CommandService } from '../core/command.service';
 import { ContentStore } from '../core/content.store';
 import { LocaleService } from '../core/locale.service';
 import { ScrollSpy } from '../core/sections';
+import { XrayService } from '../core/xray';
 import { Icon } from '../shared/ui/icon';
 import { LanguageSwitcher } from './language-switcher';
 import { ThemeToggle } from './theme-toggle';
@@ -65,6 +66,16 @@ import { ThemeToggle } from './theme-toggle';
           </button>
           <app-language-switcher class="hidden sm:block" />
           <app-theme-toggle />
+          <!-- X-ray mode (ADR 26): deliberately quiet, a faded icon until hovered or focused. -->
+          <button
+            type="button"
+            class="btn btn-ghost size-10 min-h-10 px-0 text-muted opacity-70 hover:opacity-100 focus-visible:opacity-100"
+            [attr.aria-label]="'xray.open' | transloco"
+            [attr.title]="'xray.open' | transloco"
+            (click)="xray.show()"
+          >
+            <app-icon name="layers" class="size-[1.125rem]" />
+          </button>
           <a
             [routerLink]="['/', locale.locale(), 'cv']"
             routerLinkActive
@@ -126,6 +137,7 @@ export class SiteHeader {
   protected readonly commands = inject(CommandService);
   protected readonly store = inject(ContentStore);
   protected readonly spy = inject(ScrollSpy);
+  protected readonly xray = inject(XrayService);
   /** Empty sections and an empty blog stay out of the menu (ADR 22). */
   protected readonly sections = this.store.sections;
   protected readonly pages = computed(() =>

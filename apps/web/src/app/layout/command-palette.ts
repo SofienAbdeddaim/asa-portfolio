@@ -13,6 +13,7 @@ import {
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CommandService, type Command } from '../core/command.service';
+import { XrayService } from '../core/xray';
 import { ContentStore } from '../core/content.store';
 import { LocaleService } from '../core/locale.service';
 import { prefersReducedMotion } from '../core/motion';
@@ -44,6 +45,8 @@ interface LogEntry {
 const LINE_MS = 45;
 /** Pause after `sudo hire` before the palette closes on the contact section. */
 const CONTACT_DELAY_MS = 900;
+/** Pause after `xray` before the palette gives way to the X-ray view. */
+const XRAY_DELAY_MS = 700;
 
 const TONES: Record<TerminalTone, string> = {
   ok: 'text-ok',
@@ -179,6 +182,7 @@ export class CommandPalette {
   private readonly transloco = inject(TranslocoService);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
+  private readonly xray = inject(XrayService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   private readonly logView = viewChild<ElementRef<HTMLElement>>('logBox');
@@ -344,6 +348,12 @@ export class CommandPalette {
     this.reveal(result.lines.length, () => {
       if (result.action === 'contact') {
         this.contactTimer = setTimeout(() => this.goToContact(), CONTACT_DELAY_MS);
+      } else if (result.action === 'xray') {
+        // Let the confirmation line show, then swap the palette for the X-ray view (ADR 26).
+        this.contactTimer = setTimeout(() => {
+          this.commands.hide();
+          this.xray.show();
+        }, XRAY_DELAY_MS);
       }
     });
   }

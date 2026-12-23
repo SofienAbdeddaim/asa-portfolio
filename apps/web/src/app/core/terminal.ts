@@ -18,7 +18,7 @@ export interface TerminalSegment {
 export type TerminalLine = readonly TerminalSegment[];
 
 /** What the palette does once the output is shown. */
-export type TerminalAction = 'clear' | 'exit' | 'contact';
+export type TerminalAction = 'clear' | 'exit' | 'contact' | 'xray';
 
 export interface TerminalResult {
   lines: TerminalLine[];
@@ -42,6 +42,7 @@ export const TERMINAL_COMMANDS = [
   'uptime',
   'ls projects/',
   'sudo hire',
+  'xray',
   'clear',
   'exit',
 ] as const;
@@ -58,6 +59,7 @@ const ALIASES: Record<string, TerminalCommand | HiddenCommand> = {
   ls: 'ls projects/',
   'ls projects': 'ls projects/',
   'rm -rf': 'rm -rf /',
+  'x-ray': 'xray',
   ':q': 'exit',
   quit: 'exit',
   emacs: 'vim',
@@ -174,6 +176,8 @@ export function runCommand(input: string, context: TerminalContext): TerminalRes
         ],
         action: 'contact',
       };
+    case 'xray':
+      return { lines: [line(text(`✓ ${t('terminal.xray')}`, 'ok'))], action: 'xray' };
     case 'clear':
       return { lines: [], action: 'clear' };
     case 'exit':

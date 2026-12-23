@@ -1283,3 +1283,313 @@
     break-inside: avoid;
   }
 }
+
+/* ---- X-ray mode (ADR 26) ---------------------------------------------------------------------
+   The first screen drawn as three stacked layers that come apart in 3D: content on top,
+   components in the middle, design at the bottom. Resting state (and reduced motion) is the
+   exploded view; only the transition is motion. Colors are the existing tokens. */
+.xray::backdrop {
+  background: color-mix(in srgb, #000 55%, transparent);
+}
+
+.xray-stage {
+  display: grid;
+  place-items: center;
+  height: 30rem;
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.xray-stack {
+  position: relative;
+  width: min(19rem, 78vw);
+  height: 24rem;
+  transform-style: preserve-3d;
+}
+
+.xray-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.9rem;
+}
+
+.xray-tag {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* Design: the surface, the grid, the type and the palette. */
+.xray-design {
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.xray-design::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  height: 3px;
+  background: var(--grad);
+}
+
+.xray-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0;
+}
+
+.xray-aa {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-end: 0.5rem;
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: color-mix(in srgb, var(--fg) 18%, transparent);
+  opacity: 0;
+}
+
+.xray-swatches {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  display: flex;
+  gap: 0.4rem;
+  opacity: 0;
+}
+
+.xray-swatches i {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.xray-swatches i:nth-child(2) {
+  background: var(--fg);
+}
+
+.xray-swatches i:nth-child(3) {
+  background: var(--accent);
+}
+
+.xray-swatches i:nth-child(4) {
+  background: var(--ok);
+}
+
+/* Components: the building blocks, drawn as boxes. */
+.xray-box {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+}
+
+.xray-box em {
+  position: absolute;
+  inset-block-start: -0.6rem;
+  inset-inline-start: 0.6rem;
+  padding-inline: 0.35rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-style: normal;
+  opacity: 0;
+}
+
+.xray-box-intro {
+  inset-block-start: 0.75rem;
+  inset-inline: 0.75rem;
+  height: 10rem;
+  border-color: transparent;
+}
+
+.xray-box-button {
+  inset-block-start: 11.6rem;
+  inset-inline-start: 1.25rem;
+  width: 11rem;
+  height: 2.75rem;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.xray-box-facts {
+  inset-block-start: 15.6rem;
+  inset-inline: 1.25rem;
+  height: 6.5rem;
+  background: var(--surface);
+}
+
+/* Content: only words and numbers. */
+.xray-content {
+  display: block;
+  padding: 1.25rem;
+}
+
+.xray-content > span {
+  display: block;
+}
+
+.xray-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.xray-name {
+  margin-block: 0.5rem 0.4rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.xray-headline {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.xray-cta {
+  position: absolute;
+  inset-block-start: 12.35rem;
+  inset-inline-start: 2.25rem;
+  color: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.xray-content > .xray-facts {
+  position: absolute;
+  inset-block-start: 15.6rem;
+  inset-inline: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.xray-facts > span {
+  padding: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.xray-facts b {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Pulled apart. */
+.xray-open .xray-stack {
+  transform: translateY(4.5rem) rotateX(58deg) rotateZ(calc(var(--dir-sign) * -30deg)) scale(0.66);
+}
+
+.xray-open .xray-components {
+  transform: translateZ(130px);
+  background: color-mix(in srgb, var(--surface) 30%, transparent);
+}
+
+.xray-open .xray-content {
+  transform: translateZ(260px);
+  background: color-mix(in srgb, var(--surface) 15%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+}
+
+.xray-open :is(.xray-tag, .xray-grid, .xray-aa, .xray-swatches, .xray-box em) {
+  opacity: 1;
+}
+
+.xray-open .xray-box {
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.xray-open .xray-box-button {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.xray-open .xray-cta {
+  color: var(--fg);
+}
+
+.xray-open[data-focus='content'] :is(.xray-components, .xray-design),
+.xray-open[data-focus='components'] :is(.xray-content, .xray-design),
+.xray-open[data-focus='design'] :is(.xray-content, .xray-components) {
+  opacity: 0.35;
+}
+
+.xray-pick {
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xray-pick[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.xray-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--line);
+}
+
+.xray-proof > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem;
+  background: var(--surface);
+}
+
+.xray-proof dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.xray-proof dd {
+  order: -1;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xray-stack,
+  .xray-layer {
+    transition: transform 0.9s var(--ease);
+  }
+
+  .xray-layer,
+  .xray-tag,
+  .xray-grid,
+  .xray-aa,
+  .xray-swatches,
+  .xray-box em {
+    transition:
+      transform 0.9s var(--ease),
+      opacity 0.4s var(--ease);
+  }
+}
