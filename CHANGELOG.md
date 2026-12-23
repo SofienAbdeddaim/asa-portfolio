@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.0...v1.8.1) (2026-11-29)
+
+
+### Bug fixes
+
+* **web:** keep the project gallery moving under the pointer ([#45](https://github.com/SofienAbdeddaim/asa-portfolio/issues/45)) ([7e4a6d8](https://github.com/SofienAbdeddaim/asa-portfolio/commit/7e4a6d87b6fed430695fc5a3f41df9bf668ecce8))
+
 ## [1.8.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.7.0...v1.8.0) (2026-11-26)
 
 
