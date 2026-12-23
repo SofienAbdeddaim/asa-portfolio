@@ -1361,7 +1361,7 @@
   font-size: 3.5rem;
   font-weight: 600;
   line-height: 1;
-  color: color-mix(in srgb, var(--fg) 18%, transparent);
+  color: var(--muted);
   opacity: 0;
 }
 
@@ -1528,10 +1528,20 @@
   color: var(--fg);
 }
 
+/* The layers not being explained fade to silhouettes. Their words are hidden rather than faded,
+   so no text on screen ever falls below the contrast minimum. */
 .xray-open[data-focus='content'] :is(.xray-components, .xray-design),
 .xray-open[data-focus='components'] :is(.xray-content, .xray-design),
 .xray-open[data-focus='design'] :is(.xray-content, .xray-components) {
   opacity: 0.35;
+}
+
+.xray-open[data-focus='content'] :is(.xray-components, .xray-design) :is(.xray-tag, em, .xray-aa),
+.xray-open[data-focus='components'] :is(.xray-content, .xray-design) :is(.xray-tag, .xray-aa),
+.xray-open[data-focus='components'] .xray-content > span,
+.xray-open[data-focus='design'] :is(.xray-content, .xray-components) :is(.xray-tag, em),
+.xray-open[data-focus='design'] .xray-content > span {
+  visibility: hidden;
 }
 
 .xray-pick {
