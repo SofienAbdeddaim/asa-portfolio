@@ -352,7 +352,10 @@
       "finance": "Banking, insurance",
       "security": "Security",
       "threeD": "3D",
-      "mobile": "Native mobile"
+      "mobile": "Native mobile",
+      "multiAgent": "Multi-agent systems",
+      "localLlm": "Local LLMs",
+      "automation": "Automation"
     }
   }
 }

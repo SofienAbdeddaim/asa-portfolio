@@ -146,8 +146,40 @@ export const TOPICS: readonly Topic[] = [
       'chatgpt',
       'openai',
       'mcp',
+      'agent skills',
       '(ال)?ذكاء (ال)?اصطناعي',
     ],
+  },
+  // Narrower AI practices get their own topic, so naming one in an offer is only counted as found
+  // when the content names that practice, not any AI work.
+  {
+    id: 'multiAgent',
+    terms: ['multi[- ]?agents?( teams?| systems?)?', 'systemes? multi[- ]?agents?'],
+  },
+  {
+    id: 'promptEngineering',
+    name: 'Prompt engineering',
+    terms: ['prompt engineering', 'prompting'],
+  },
+  {
+    id: 'rag',
+    name: 'RAG',
+    terms: ['rag', 'retrieval[- ]augmented generation', 'generation augmentee par recuperation'],
+  },
+  {
+    id: 'llmEvaluation',
+    name: 'LLM evaluation',
+    terms: ['llm evaluations?', 'evaluation (des|de) (llms?|modeles)', 'evals'],
+  },
+  {
+    id: 'localLlm',
+    terms: ['ollama', 'lm studio', 'llama\\.?cpp', 'local llms?', 'llms? (en )?local(e|ement)?'],
+  },
+  { id: 'n8n', name: 'n8n', terms: ['n8n'] },
+  { id: 'zapier', name: 'Zapier, Make', terms: ['zapier', 'make\\.com'] },
+  {
+    id: 'automation',
+    terms: ['automatisation', 'automation', 'workflow automation', 'automatisation des workflows'],
   },
   { id: 'agile', terms: ['agile', 'agilite', 'scrum', 'kanban', 'sprints?'] },
   {
@@ -380,8 +412,16 @@ export function matchOffer(offer: string, content: ContentSnapshot, locale: Loca
   const projectTopics = new Map(
     content.projects.map((project) => [project.id, new Set(topicIds(projectText(project)))]),
   );
+  // Group names count too: a group called "AI agents and automation" shows automation.
   const skillTopics = new Set(
-    topicIds(content.skills.flatMap((group) => group.items.map((item) => item.name)).join(', ')),
+    topicIds(
+      content.skills
+        .flatMap((group) => [
+          bothLanguages(group.category),
+          ...group.items.map((item) => item.name),
+        ])
+        .join(', '),
+    ),
   );
 
   const found: TopicProof[] = [];
