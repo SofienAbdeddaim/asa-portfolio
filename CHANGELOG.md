@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.1...v1.9.0) (2026-12-24)
+
+
+### Features
+
+* **web:** add an X-ray mode that peels the first screen into layers ([#52](https://github.com/SofienAbdeddaim/asa-portfolio/issues/52)) ([db55932](https://github.com/SofienAbdeddaim/asa-portfolio/commit/db559326b1d6e4b6c0320b9fbe824187121cdb06))
+
+
+### Bug fixes
+
+* **deps:** clear the high and critical audit findings ([#55](https://github.com/SofienAbdeddaim/asa-portfolio/issues/55)) ([5243936](https://github.com/SofienAbdeddaim/asa-portfolio/commit/52439362d71c3eccea1ffb9dc1fdd083243fa3c9))
+
 ## [1.8.1](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.0...v1.8.1) (2026-11-29)
 
 
