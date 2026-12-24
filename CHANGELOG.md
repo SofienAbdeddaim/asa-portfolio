@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.9.0...v1.10.0) (2026-12-24)
+
+
+### Features
+
+* **web:** let recruiters paste a job offer and see how it matches ([#58](https://github.com/SofienAbdeddaim/asa-portfolio/issues/58)) ([41e6b75](https://github.com/SofienAbdeddaim/asa-portfolio/commit/41e6b75843691fad94dda0200a339ed3f94ae9dd))
+
 ## [1.9.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.1...v1.9.0) (2026-12-24)
 
 
