@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.10.0...v1.10.1) (2026-12-24)
+
+
+### Bug fixes
+
+* **web:** keep galaxy labels whole at the screen edges ([#64](https://github.com/SofienAbdeddaim/asa-portfolio/issues/64)) ([cb5dfd4](https://github.com/SofienAbdeddaim/asa-portfolio/commit/cb5dfd440e195def35d93c012927d35db6018a48))
+
 ## [1.10.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.9.0...v1.10.0) (2026-12-24)
 
 
