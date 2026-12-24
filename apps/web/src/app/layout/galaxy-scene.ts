@@ -852,10 +852,12 @@ export class GalaxyScene {
       ctx.globalAlpha = (faded ? 0.45 : 1) * item.appear;
       ctx.fillStyle = p.fg;
       ctx.font = `600 ${on ? 16 : 14}px ${p.display}`;
-      ctx.fillText(shortName(star.name), x, y + s * 0.55 + 16);
+      const name = shortName(star.name);
+      ctx.fillText(name, this.labelX(name, x), y + s * 0.55 + 16);
       ctx.font = `400 11.5px ${p.mono}`;
       ctx.fillStyle = p.muted;
-      ctx.fillText(this.period(star), x, y + s * 0.55 + 31);
+      const period = this.period(star);
+      ctx.fillText(period, this.labelX(period, x), y + s * 0.55 + 31);
       this.hits[index] = [x, y, Math.max(26, s * 0.7)];
     }
     ctx.globalAlpha = 1;
@@ -900,9 +902,18 @@ export class GalaxyScene {
       ctx.globalAlpha = fade * 0.9;
       ctx.fillStyle = p.fg;
       ctx.font = `600 ${on ? 14 : 12}px ${p.sans}`;
-      ctx.fillText(this.options.labels.comet(comet), q[0], q[1] + s + 14);
+      // A comet whose head has left the view drops its label rather than dragging it along the edge.
+      if (q[0] >= 0 && q[0] <= this.width) {
+        const label = this.options.labels.comet(comet);
+        ctx.fillText(label, this.labelX(label, q[0]), q[1] + s + 14);
+      }
       this.cometHits[index] = [q[0], q[1], Math.max(24, s)];
     });
+  }
+
+  /** Where to center a label so that it stays whole on screen (narrow phones cut it otherwise). */
+  private labelX(text: string, x: number): number {
+    return clampLabel(x, this.ctx.measureText(text).width / 2, this.width);
   }
 
   private drawThread(stars: GalaxyStar[]): void {
@@ -1063,6 +1074,15 @@ export class GalaxyScene {
     const star = nearest(this.hits, 14);
     return star >= 0 ? { kind: 'star', index: star } : null;
   }
+}
+
+/**
+ * The x at which a centered label of half width `half` stays at least `margin` px inside a view of
+ * width `width`. A label wider than the view stays centered on the view.
+ */
+export function clampLabel(x: number, half: number, width: number, margin = 8): number {
+  if (half * 2 + margin * 2 >= width) return width / 2;
+  return Math.min(Math.max(x, margin + half), width - margin - half);
 }
 
 /** `CACIB (Crédit Agricole CIB)` → `CACIB`, `Rexel Group` stays whole: labels stay short. */

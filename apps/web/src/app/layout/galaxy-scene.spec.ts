@@ -1,6 +1,13 @@
 import type { Education, Experience, Project } from '@asa/shared';
 import { buildGalaxy } from '../core/galaxy-model';
-import { GalaxyScene, luminance, shortName, withAlpha, type ScenePick } from './galaxy-scene';
+import {
+  GalaxyScene,
+  clampLabel,
+  luminance,
+  shortName,
+  withAlpha,
+  type ScenePick,
+} from './galaxy-scene';
 
 describe('galaxy scene helpers', () => {
   it('tells dark grounds from light ones', () => {
@@ -16,6 +23,13 @@ describe('galaxy scene helpers', () => {
     expect(withAlpha('red', 1)).toBe('red');
   });
 
+  it('keeps labels whole inside the view', () => {
+    expect(clampLabel(200, 40, 390)).toBe(200);
+    expect(clampLabel(10, 40, 390)).toBe(48);
+    expect(clampLabel(385, 40, 390)).toBe(342);
+    expect(clampLabel(10, 300, 390)).toBe(195);
+  });
+
   it('keeps star labels short', () => {
     expect(shortName('CACIB (Crédit Agricole CIB)')).toBe('CACIB');
     expect(shortName('Rexel Group')).toBe('Rexel Group');
@@ -29,6 +43,7 @@ function fakeContext(texts: string[]): CanvasRenderingContext2D {
     get: (target, key) => {
       if (key in target) return target[key];
       if (key === 'fillText') return (text: string) => texts.push(text);
+      if (key === 'measureText') return (text: string) => ({ width: text.length * 7 });
       if (key === 'createRadialGradient') return () => gradient;
       return () => undefined;
     },
