@@ -45,7 +45,9 @@ test('the localized not-found page is accessible', async ({ page }) => {
   await expectAccessible(page, '404 in Arabic');
 });
 
-test('open overlays are accessible: the command palette and the mobile menu', async ({ page }) => {
+test('open overlays are accessible: the command palette, the X-ray view and the mobile menu', async ({
+  page,
+}) => {
   await open(page, '/en', 'light');
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
@@ -57,6 +59,16 @@ test('open overlays are accessible: the command palette and the mobile menu', as
   await expect(page.getByRole('log', { name: 'Terminal output' })).toContainText('whoami');
   await expectAccessible(page, 'command palette terminal');
   await page.keyboard.press('Escape');
+
+  // X-ray mode (ADR 26): a dialog with the layers pulled apart and their explanation.
+  await page.getByRole('button', { name: 'X-ray: see how this site is built' }).click();
+  const xray = page.getByRole('dialog', { name: 'X-ray' });
+  await expect(xray).toBeVisible();
+  await xray.getByRole('button', { name: 'Design' }).click();
+  await expect(xray).toContainText('The layout mirrors itself for Arabic');
+  await expectAccessible(page, 'x-ray view');
+  await page.keyboard.press('Escape');
+  await expect(xray).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: /menu/i }).click();

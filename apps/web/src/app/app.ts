@@ -16,11 +16,13 @@ import { ArabicFonts } from './layout/arabic-fonts';
 import { CommandPalette } from './layout/command-palette';
 import { LANGUAGE_NAMES } from './layout/language-switcher';
 import { SiteHeader } from './layout/site-header';
+import { Xray } from './layout/xray';
+import { XrayService } from './core/xray';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, TranslocoPipe, SiteHeader, CommandPalette, ArabicFonts],
+  imports: [RouterOutlet, TranslocoPipe, SiteHeader, CommandPalette, Xray, ArabicFonts],
   host: { '(document:keydown)': 'onKeydown($event)' },
   template: `
     @if (locale.direction() === 'rtl') {
@@ -66,6 +68,7 @@ import { SiteHeader } from './layout/site-header';
       </footer>
 
       <app-command-palette />
+      <app-xray />
     }
 
     <!-- Says that the language changed; page changes are announced by moving focus (RouteFocusService). -->
@@ -89,6 +92,7 @@ export class App {
   private readonly transloco = inject(TranslocoService);
   private readonly store = inject(ContentStore);
   private readonly theme = inject(ThemeService);
+  private readonly xray = inject(XrayService);
   protected readonly routeFocus = inject(RouteFocusService);
 
   constructor() {
@@ -154,6 +158,13 @@ export class App {
           keywords: 'dark light system',
           group: t('commands.group.appearance'),
           run: () => this.theme.cycle(),
+        },
+        {
+          id: 'xray',
+          label: t('xray.open'),
+          keywords: 'xray x-ray',
+          group: t('commands.group.appearance'),
+          run: () => this.xray.show(),
         },
       ]);
     });
