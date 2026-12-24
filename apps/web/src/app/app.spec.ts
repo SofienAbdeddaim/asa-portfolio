@@ -66,7 +66,9 @@ function stubCanvas() {
         ? target[key]
         : key === 'createRadialGradient'
           ? () => gradient
-          : () => undefined,
+          : key === 'measureText'
+            ? (text: string) => ({ width: text.length * 7 })
+            : () => undefined,
     set: (target, key, value) => {
       target[key] = value;
       return true;
