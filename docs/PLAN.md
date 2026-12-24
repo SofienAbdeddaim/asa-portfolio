@@ -17,6 +17,7 @@ Status legend: [x] done, [~] in progress, [ ] todo.
 - [x] A hidden terminal in the command palette (answers computed from the content) and a hero name that reacts to the pointer (ADR 23)
 - [x] Projects get a status badge (live, in development, pre-alpha) and an optional professional label; professional projects are listed last (ADR 24)
 - [x] Project screenshots play as an accessible gallery that pauses on hover, focus or request and never moves under reduced motion (ADR 25)
+- [x] X-ray mode: a quiet header button, a palette entry or the `xray` terminal command peels the first screen into content, components and design layers, each explained in one sentence (ADR 26)
 
 ## Decisions pending
 

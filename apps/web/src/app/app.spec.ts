@@ -14,6 +14,7 @@ import { ContentStore } from './core/content.store';
 import { provideI18n } from './core/i18n';
 import { LocaleService } from './core/locale.service';
 import { PageTitleStrategy } from './core/page-title.strategy';
+import { XrayService } from './core/xray';
 
 // jsdom lacks modal <dialog> and scrollIntoView; real browsers provide both.
 beforeAll(() => {
@@ -151,6 +152,7 @@ describe('shell', () => {
       'lang-fr',
       'lang-ar',
       'theme',
+      'xray',
     ]);
     const label = (id: string) => commands.commands().find((c) => c.id === id)?.label;
     expect(label('lang-fr')).toBe('Switch language to Français');
@@ -221,11 +223,11 @@ describe('shell', () => {
       fixture.detectChanges();
     };
     press('ArrowUp');
-    expect(input.getAttribute('aria-activedescendant')).toBe('command-theme');
+    expect(input.getAttribute('aria-activedescendant')).toBe('command-xray');
     press('ArrowDown');
     expect(input.getAttribute('aria-activedescendant')).toBe('command-home');
     press('End');
-    expect(input.getAttribute('aria-activedescendant')).toBe('command-theme');
+    expect(input.getAttribute('aria-activedescendant')).toBe('command-xray');
     press('Home');
     expect(input.getAttribute('aria-activedescendant')).toBe('command-home');
   });
@@ -342,6 +344,68 @@ describe('shell', () => {
     expect(el.querySelector('#palette-list')).not.toBeNull();
   });
 
+  it('opens the X-ray view from the quiet header button and explains each layer', async () => {
+    vi.useFakeTimers();
+    try {
+      const { fixture, el } = await setup('/en');
+      const xray = TestBed.inject(XrayService);
+      el.querySelector<HTMLButtonElement>(
+        'button[aria-label="X-ray: see how this site is built"]',
+      )!.click();
+      fixture.detectChanges();
+      const dialog = el.querySelector<HTMLDialogElement>('dialog[aria-labelledby="xray-title"]')!;
+      expect(xray.open()).toBe(true);
+      expect(dialog.open).toBe(true);
+      // The page shows whole first, then the layers come apart.
+      expect(dialog.classList).not.toContain('xray-open');
+      vi.runAllTimers();
+      fixture.detectChanges();
+      expect(dialog.classList).toContain('xray-open');
+      expect(dialog.querySelector('.xray-content')?.textContent).toContain('Alex Placeholder');
+      expect(dialog.textContent).toContain('Texts and figures come from a database');
+      expect(dialog.querySelector('a[target="_blank"]')?.getAttribute('href')).toContain('0009-');
+
+      const picks = [...dialog.querySelectorAll<HTMLButtonElement>('.xray-pick')];
+      expect(picks.map((b) => b.textContent?.trim())).toEqual(['Content', 'Components', 'Design']);
+      picks[1]!.click();
+      fixture.detectChanges();
+      expect(dialog.dataset['focus']).toBe('components');
+      expect(picks[1]!.getAttribute('aria-pressed')).toBe('true');
+      expect(dialog.textContent).toContain('Angular building blocks');
+      expect(dialog.querySelector('a[target="_blank"]')?.getAttribute('href')).toContain('0018-');
+
+      dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!.click();
+      fixture.detectChanges();
+      expect(xray.open()).toBe(false);
+      expect(dialog.open).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens the X-ray view from the xray terminal command', async () => {
+    vi.useFakeTimers();
+    try {
+      const { fixture, el } = await setup('/en');
+      const commands = TestBed.inject(CommandService);
+      commands.show();
+      fixture.detectChanges();
+      const input = el.querySelector<HTMLInputElement>('dialog input')!;
+      input.value = 'xray';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
+      fixture.detectChanges();
+      expect(el.querySelector('#palette-log')?.textContent).toContain('X-ray on.');
+      vi.runAllTimers();
+      fixture.detectChanges();
+      expect(commands.open()).toBe(false);
+      expect(TestBed.inject(XrayService).open()).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('cycles the theme from the toggle', async () => {
     const { fixture, el } = await setup('/en');
     const button = el.querySelector<HTMLButtonElement>('app-theme-toggle button')!;
@@ -366,6 +430,7 @@ describe('back-office area', () => {
     expect(el.querySelector('app-site-header')).toBeNull();
     expect(el.querySelector('footer')).toBeNull();
     expect(el.querySelector('app-command-palette')).toBeNull();
+    expect(el.querySelector('app-xray')).toBeNull();
     expect(el.querySelector('[role="main"]')).toBeNull();
     expect(el.querySelectorAll('main')).toHaveLength(1);
     expect(el.querySelector('h1')?.textContent).toBe('Sign in');

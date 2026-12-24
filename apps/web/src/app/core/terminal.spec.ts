@@ -72,6 +72,14 @@ describe('terminal output', () => {
     for (const name of TERMINAL_COMMANDS) expect(out.some((l) => l.startsWith(name))).toBe(true);
   });
 
+  it('turns on X-ray mode from xray (and x-ray)', () => {
+    for (const input of ['xray', 'X-Ray']) {
+      const result = runCommand(input, context());
+      expect(result.action).toBe('xray');
+      expect(plain(result.lines)).toEqual(['✓ terminal.xray']);
+    }
+  });
+
   it('answers whoami from the profile', () => {
     const out = plain(runCommand('whoami', context()).lines);
     expect(out[0]).toBe(CONTENT_FIXTURE.profile!.fullName);

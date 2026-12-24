@@ -22,7 +22,8 @@ export type IconName =
   | 'code'
   | 'pin'
   | 'pause'
-  | 'play';
+  | 'play'
+  | 'layers';
 
 /**
  * Decorative inline icons (24px grid, stroke follows `currentColor`). Pass `mirror` for icons
@@ -62,6 +63,10 @@ export type IconName =
         }
         @case ('play') {
           <path d="M7 5v14l11-7Z" />
+        }
+        @case ('layers') {
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 13 9 5 9-5" />
         }
         @case ('moon') {
           <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
