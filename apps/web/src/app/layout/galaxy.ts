@@ -495,7 +495,6 @@ const PLANET_THREAD_MS = 1600;
               <button
                 type="button"
                 class="galaxy-chip galaxy-offer-chip galaxy-glass inline-flex min-h-11 flex-none items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold"
-                aria-controls="galaxy-offer"
                 [attr.aria-pressed]="!!offer()"
                 (click)="toggleOffer()"
               >
