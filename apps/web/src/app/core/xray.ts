@@ -22,7 +22,7 @@ export const XRAY_ADRS: Record<XrayLayer, string> = {
  * `adrs` must equal the number of files in `docs/adr/`, and the repository must hold at least
  * `tests` unit and end-to-end test cases.
  */
-export const XRAY_FACTS = { tests: 300, adrs: 27 } as const;
+export const XRAY_FACTS = { tests: 300, adrs: 28 } as const;
 
 @Injectable({ providedIn: 'root' })
 export class XrayService {

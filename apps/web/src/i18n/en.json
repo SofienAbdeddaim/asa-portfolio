@@ -194,6 +194,7 @@
       "projects": "my side projects",
       "hire": "the right command",
       "xray": "see how this site is built",
+      "galaxy": "explore my career in 3D",
       "clear": "clear the screen",
       "exit": "close the terminal"
     },
@@ -212,7 +213,8 @@
       "vim": "To quit: :q (we feel you).",
       "ngServe": "✔ Compiled. This site is already running, you're on it."
     },
-    "xray": "X-ray on."
+    "xray": "X-ray on.",
+    "galaxy": "Opening the career galaxy…"
   },
   "console": {
     "hello": "Reading the console? We should talk.",
@@ -251,6 +253,38 @@
       "languages": "languages, including Arabic",
       "decisions": "written technical decisions"
     }
+  },
+  "galaxy": {
+    "open": "Explore my career in 3D",
+    "explore": "Explore in 3D",
+    "title": "Career galaxy",
+    "hint": "Drag to turn, pinch to zoom, tap a star.",
+    "list": "List",
+    "close": "Close the galaxy",
+    "back": "Back to the whole galaxy",
+    "follow": "Follow a thread through time",
+    "voyage": "Travel through time",
+    "stop": "Stop the journey",
+    "overview": "Whole view",
+    "today": "today",
+    "end": "And the rest is written here.",
+    "previous": "Previous",
+    "next": "Next",
+    "techs": "Technologies",
+    "ai": "AI",
+    "thread": "{{name}}: {{count}} of {{total}} missions, from {{from}} to {{to}}",
+    "threadOne": "{{name}}: since {{from}}, at {{company}}",
+    "project": "Personal project",
+    "offer": "Paste a job offer",
+    "offerTitle": "Light up the galaxy for an offer",
+    "offerApply": "Light up the galaxy",
+    "offerResult": "{{count}} of {{total}} missions answer the offer ({{score}}% match)",
+    "offerNone": "None of the offer's topics appear in this career.",
+    "offerScore": "topics of the offer shown here, out of {{total}}",
+    "offerFull": "See the full analysis",
+    "planetMany": "{{tech}}: used in {{count}} missions. Its thread lights up.",
+    "planetOne": "{{tech}}: only at {{company}}",
+    "offerClose": "Close"
   },
   "match": {
     "title": "Paste your job offer. The site rearranges itself around it.",

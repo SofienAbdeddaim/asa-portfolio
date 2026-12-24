@@ -80,6 +80,14 @@ describe('terminal output', () => {
     }
   });
 
+  it('opens the career galaxy from galaxy (and galaxie)', () => {
+    for (const input of ['galaxy', 'Galaxie']) {
+      const result = runCommand(input, context());
+      expect(result.action).toBe('galaxy');
+      expect(plain(result.lines)).toEqual(['✓ terminal.galaxy']);
+    }
+  });
+
   it('answers whoami from the profile', () => {
     const out = plain(runCommand('whoami', context()).lines);
     expect(out[0]).toBe(CONTENT_FIXTURE.profile!.fullName);
