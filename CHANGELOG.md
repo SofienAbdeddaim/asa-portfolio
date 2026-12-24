@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.1...v1.8.2) (2026-12-24)
+
+
+### Bug fixes
+
+* **deps:** clear the high and critical audit findings ([#55](https://github.com/SofienAbdeddaim/asa-portfolio/issues/55)) ([5243936](https://github.com/SofienAbdeddaim/asa-portfolio/commit/52439362d71c3eccea1ffb9dc1fdd083243fa3c9))
+
 ## [1.8.1](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.0...v1.8.1) (2026-11-29)
 
 
