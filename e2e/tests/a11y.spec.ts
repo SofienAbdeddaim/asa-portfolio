@@ -5,7 +5,7 @@ import { expectAccessible } from './a11y';
 test.use({ reducedMotion: 'reduce' });
 
 const LOCALES = ['en', 'fr', 'ar'] as const;
-const PAGES = ['', '/blog', '/blog/hello-world', '/cv'] as const;
+const PAGES = ['', '/blog', '/blog/hello-world', '/cv', '/match'] as const;
 
 async function open(page: Page, path: string, theme: 'light' | 'dark'): Promise<void> {
   await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
@@ -26,6 +26,19 @@ for (const theme of ['light', 'dark'] as const) {
     }
   }
 }
+
+test('the job offer match result is accessible, in Arabic too', async ({ page }) => {
+  for (const [locale, sample, analyze] of [
+    ['en', 'Try a sample offer', 'Analyze the offer'],
+    ['ar', 'جرّب عرضًا نموذجيًا', 'حلّل العرض'],
+  ] as const) {
+    await open(page, `/${locale}/match`, 'light');
+    await page.getByRole('button', { name: sample }).click();
+    await page.getByRole('button', { name: analyze }).click();
+    await expect(page.locator('.match-proofs li').first()).toBeVisible();
+    await expectAccessible(page, `job offer match result ${locale}`);
+  }
+});
 
 test('the localized not-found page is accessible', async ({ page }) => {
   await open(page, '/ar/nothing-here', 'light');

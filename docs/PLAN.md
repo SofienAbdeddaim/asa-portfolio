@@ -18,6 +18,7 @@ Status legend: [x] done, [~] in progress, [ ] todo.
 - [x] Projects get a status badge (live, in development, pre-alpha) and an optional professional label; professional projects are listed last (ADR 24)
 - [x] Project screenshots play as an accessible gallery that pauses on hover, focus or request and never moves under reduced motion (ADR 25)
 - [x] X-ray mode: a quiet header button, a palette entry or the `xray` terminal command peels the first screen into content, components and design layers, each explained in one sentence (ADR 26)
+- [x] Recruiters paste a job offer on `/match`: known topics light up, the roles and projects re-sort by match, proof and gaps come from the content, all in the browser (ADR 27)
 
 ## Decisions pending
 

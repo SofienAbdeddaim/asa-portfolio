@@ -117,8 +117,8 @@ describe('shell', () => {
     expect(el.querySelector('a[href="#main"]')?.textContent).toContain('Skip to main content');
     expect(el.querySelector('[role="main"]#main')).not.toBeNull();
     // The section links appear in both the desktop bar (with the blog) and the mobile menu (with
-    // the blog and the CV).
-    expect(el.querySelectorAll('nav[aria-label="Main navigation"] a')).toHaveLength(15);
+    // the blog, the CV and the job offer match page).
+    expect(el.querySelectorAll('nav[aria-label="Main navigation"] a')).toHaveLength(16);
   });
 
   it('opens and closes the command palette with Ctrl+K', async () => {
@@ -149,6 +149,7 @@ describe('shell', () => {
       'go-contact',
       'go-blog',
       'go-cv',
+      'go-match',
       'lang-fr',
       'lang-ar',
       'theme',

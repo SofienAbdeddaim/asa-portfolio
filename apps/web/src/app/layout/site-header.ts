@@ -77,6 +77,14 @@ import { ThemeToggle } from './theme-toggle';
             <app-icon name="layers" class="size-[1.125rem]" />
           </button>
           <a
+            [routerLink]="['/', locale.locale(), 'match']"
+            routerLinkActive
+            #match="routerLinkActive"
+            [attr.aria-current]="match.isActive ? 'page' : null"
+            class="btn btn-ghost ms-2 hidden min-h-9 px-3 text-sm whitespace-nowrap lg:inline-flex xl:hidden"
+            >{{ 'nav.match' | transloco }}</a
+          >
+          <a
             [routerLink]="['/', locale.locale(), 'cv']"
             routerLinkActive
             #cv="routerLinkActive"
@@ -141,6 +149,6 @@ export class SiteHeader {
   /** Empty sections and an empty blog stay out of the menu (ADR 22). */
   protected readonly sections = this.store.sections;
   protected readonly pages = computed(() =>
-    this.store.hasPosts() ? (['blog', 'cv'] as const) : (['cv'] as const),
+    this.store.hasPosts() ? (['blog', 'cv', 'match'] as const) : (['cv', 'match'] as const),
   );
 }
