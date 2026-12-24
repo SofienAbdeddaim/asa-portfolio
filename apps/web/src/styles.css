@@ -1853,8 +1853,10 @@
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   }
 
+  /* Cards with nothing in common step back with a dashed edge; text keeps its contrast. */
   .match-card.off {
-    opacity: 0.55;
+    border-style: dashed;
+    background: transparent;
   }
 
   .match-count {

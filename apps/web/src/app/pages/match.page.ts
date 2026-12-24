@@ -54,12 +54,12 @@ const RING = 2 * Math.PI * 44;
   imports: [TranslocoPipe, Icon, Skeleton],
   template: `
     <div class="container-page py-12" [class.match-scanning]="phase() === 'scan'">
-      <header class="max-w-3xl">
+      <div class="max-w-3xl">
         <p class="eyebrow">{{ 'nav.match' | transloco }}</p>
         <h1 id="match-title" class="match-title">{{ 'match.title' | transloco }}</h1>
         <p class="mt-4 text-lg text-muted">{{ 'match.lead' | transloco }}</p>
         <p class="mt-2 text-sm text-muted">{{ 'match.privacy' | transloco }}</p>
-      </header>
+      </div>
 
       @if (store.content()) {
         <div class="match-grid mt-10">
