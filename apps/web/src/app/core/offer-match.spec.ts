@@ -25,6 +25,49 @@ describe('offer matching', () => {
     expect(ids("j'ai une API")).toEqual([]);
   });
 
+  it('keeps narrow AI practices apart from AI in general', () => {
+    expect(ids('RAG, prompt engineering, LLM evaluation, agents IA')).toEqual([
+      'rag',
+      'promptEngineering',
+      'llmEvaluation',
+      'ai',
+    ]);
+    expect(ids('Ollama, LM Studio, llama.cpp, n8n, Zapier, make.com')).toEqual([
+      'localLlm',
+      'localLlm',
+      'localLlm',
+      'n8n',
+      'zapier',
+      'zapier',
+    ]);
+    expect(ids('systèmes multi-agents, multi-agent teams, workflow automation')).toEqual([
+      'multiAgent',
+      'multiAgent',
+      'automation',
+    ]);
+    // "make" alone is an ordinary word.
+    expect(ids('make it fast')).toEqual([]);
+  });
+
+  it('counts skill group names as proof, and reports a practice the content lacks', () => {
+    const content: ContentSnapshot = {
+      ...CONTENT_FIXTURE,
+      skills: [
+        {
+          ...CONTENT_FIXTURE.skills[0]!,
+          category: { en: 'AI agents and automation' },
+          items: [
+            { name: 'n8n', level: 3 },
+            { name: 'Ollama', level: 3 },
+          ],
+        },
+      ],
+    };
+    const result = matchOffer('n8n, automation, Ollama and RAG', content, 'en');
+    expect(result.found.map((proof) => proof.topic.id)).toEqual(['n8n', 'automation', 'localLlm']);
+    expect(result.missing.map((topic) => topic.id)).toEqual(['rag']);
+  });
+
   it('keeps the longest match where terms overlap', () => {
     const [hit] = findTopics('React Native');
     expect(hit?.topic.id).toBe('mobile');

@@ -20,3 +20,7 @@ The owner wants something a recruiter remembers: paste a job offer, and the site
 
 - New wording in an offer that the vocabulary lacks is simply ignored: neither counted as found nor as missing. Extending the vocabulary is a code change with a unit test.
 - The match is lexical. It says "named in my roles", never "expert in"; levels are not inferred.
+
+## Update (2026-12-24)
+
+The vocabulary now names AI agent work more precisely. Multi-agent systems, prompt engineering, RAG, LLM evaluation, local LLMs (Ollama, LM Studio, llama.cpp), n8n, Zapier/Make and automation are topics of their own rather than words of the general AI topic, so an offer asking for RAG is only counted as covered when the content names RAG. Skill group names now count as proof too, so a group called "AI agents and automation" shows automation.
