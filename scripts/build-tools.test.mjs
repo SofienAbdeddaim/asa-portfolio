@@ -181,9 +181,9 @@ test('lists every page and post for the sitemaps', () => {
   const pages = pagesFromSnapshot(snapshot());
   assert.deepEqual(
     pages.map((p) => p.path),
-    ['', '/blog', '/cv', '/blog/hello'],
+    ['', '/blog', '/cv', '/match', '/blog/hello'],
   );
-  assert.equal(pages[3].lastmod, '2026-02-01');
+  assert.equal(pages[4].lastmod, '2026-02-01');
   assert.equal(pages[0].lastmod, '2026-03-01');
 });
 
@@ -191,7 +191,7 @@ test('leaves the blog out of the sitemaps until a post is published', () => {
   const pages = pagesFromSnapshot(snapshot({ posts: [] }));
   assert.deepEqual(
     pages.map((p) => p.path),
-    ['', '/cv'],
+    ['', '/cv', '/match'],
   );
 });
 

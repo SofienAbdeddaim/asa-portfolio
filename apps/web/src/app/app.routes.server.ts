@@ -17,7 +17,8 @@ async function postSlugs(): Promise<string[]> {
 const perLocale = async () => LOCALES.map((lang) => ({ lang }));
 
 /**
- * Public pages are prerendered once per locale: home, blog, every post and the CV. The back-office
+ * Public pages are prerendered once per locale: home, blog, every post, the CV and the
+ * job offer match page. The back-office
  * needs a live session, so it is only ever rendered in the browser. The `admin` entries must stay
  * above `:lang`, which would otherwise treat "admin" as a language.
  */
@@ -27,6 +28,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: ':lang', renderMode: RenderMode.Prerender, getPrerenderParams: perLocale },
   { path: ':lang/blog', renderMode: RenderMode.Prerender, getPrerenderParams: perLocale },
   { path: ':lang/cv', renderMode: RenderMode.Prerender, getPrerenderParams: perLocale },
+  { path: ':lang/match', renderMode: RenderMode.Prerender, getPrerenderParams: perLocale },
   {
     path: ':lang/blog/:slug',
     renderMode: RenderMode.Prerender,

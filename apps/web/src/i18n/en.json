@@ -15,7 +15,8 @@
     "menu": "Menu",
     "closeMenu": "Close menu",
     "blog": "Blog",
-    "cv": "CV"
+    "cv": "CV",
+    "match": "For recruiters"
   },
   "language": {
     "label": "Language",
@@ -70,7 +71,8 @@
     "years": "years of experience",
     "missions": "roles",
     "tech": "technologies",
-    "now": "Currently"
+    "now": "Currently",
+    "match": "Paste your job offer"
   },
   "about": {
     "title": "About",
@@ -213,5 +215,108 @@
   "console": {
     "hello": "Reading the console? We should talk.",
     "hint": "Open the palette (Ctrl+K or ⌘K) and type help."
+  },
+  "match": {
+    "title": "Paste your job offer. The site rearranges itself around it.",
+    "lead": "Every word of the offer is compared with my experience. What matches is backed by my roles and projects, and what is missing is said too.",
+    "privacy": "The analysis runs in your browser: the offer is not sent anywhere and is not kept.",
+    "label": "Job offer text (English, French or Arabic)",
+    "placeholder": "Paste the full job ad here…",
+    "analyze": "Analyze the offer",
+    "trySample": "Try a sample offer",
+    "sampleTag": "Sample offer, fictional",
+    "again": "Paste another offer",
+    "nothing": "No known topic in this text. Try with the full job ad.",
+    "waitingTitle": "Waiting for an offer",
+    "waitingBody": "The topics found will land here.",
+    "reading": "Reading the offer…",
+    "spotted": {
+      "zero": "{{count}} passages spotted",
+      "one": "{{count}} passage spotted",
+      "two": "{{count}} passages spotted",
+      "few": "{{count}} passages spotted",
+      "many": "{{count}} passages spotted",
+      "other": "{{count}} passages spotted"
+    },
+    "points": {
+      "zero": "topics",
+      "one": "topic",
+      "two": "topics",
+      "few": "topics",
+      "many": "topics",
+      "other": "topics"
+    },
+    "ofOffer": "of the offer",
+    "foundTitle": {
+      "zero": "{{count}} topics of the offer are in my experience",
+      "one": "{{count}} topic of the offer is in my experience",
+      "two": "{{count}} topics of the offer are in my experience",
+      "few": "{{count}} topics of the offer are in my experience",
+      "many": "{{count}} topics of the offer are in my experience",
+      "other": "{{count}} topics of the offer are in my experience"
+    },
+    "noneFound": "Little in common with my experience",
+    "missingCount": {
+      "zero": "{{count}} are not, as said below.",
+      "one": "{{count}} is not, as said below.",
+      "two": "{{count}} are not, as said below.",
+      "few": "{{count}} are not, as said below.",
+      "many": "{{count}} are not, as said below.",
+      "other": "{{count}} are not, as said below."
+    },
+    "noneMissing": "Nothing in the offer is missing from my experience.",
+    "score": "Match with the offer: {{score}}%",
+    "proofTitle": "What you are looking for, and where I did it",
+    "also": "Also:",
+    "inSkills": "in my skills",
+    "missingTitle": "Not in my experience:",
+    "missingBody": "I would rather say it right away; we can talk about it.",
+    "copy": "Copy this summary",
+    "copied": "Summary copied.",
+    "copyFailed": "The browser refused to copy.",
+    "summaryIntro": "Why {{name}} for this offer:",
+    "listTitle": "My experience",
+    "listTitleRanked": "My experience, sorted for this offer",
+    "listLead": "My roles and projects, in the site's order.",
+    "listLeadRanked": "The closest to the offer come first.",
+    "inCommon": {
+      "zero": "{{count}} in common",
+      "one": "{{count}} in common",
+      "two": "{{count}} in common",
+      "few": "{{count}} in common",
+      "many": "{{count}} in common",
+      "other": "{{count}} in common"
+    },
+    "kind": {
+      "experience": "Role",
+      "project": "Project"
+    },
+    "description": "Paste a job offer: the site compares it with my experience, in your browser, and shows what matches and what is missing.",
+    "sample": "Front-end Tech Lead, Angular, Paris, hybrid\n\nIn an international e-commerce product team, you lead 5 developers and run code reviews.\n\nStack: Angular, TypeScript, RxJS / NgRx, Nx monorepo, micro frontends with Module Federation.\n\nYou own quality: end-to-end tests (Playwright), accessibility (WCAG), performance (Core Web Vitals).\n\nEnvironment: CI/CD with GitHub Actions, Docker, Kubernetes, hosting on AWS. GraphQL API.\n\nAgile Scrum. A plus: generative AI (Copilot, AI agents) in the development cycle.",
+    "topics": {
+      "microFrontends": "Micro frontends",
+      "monorepo": "Monorepo",
+      "designSystem": "Design system",
+      "lead": "Leading a team",
+      "codeReview": "Code reviews",
+      "architecture": "Architecture",
+      "microservices": "Microservices",
+      "rest": "REST APIs",
+      "events": "Event-driven messaging",
+      "databases": "Databases",
+      "ci": "CI/CD",
+      "ai": "AI in development",
+      "agile": "Agile, Scrum",
+      "tests": "Automated tests",
+      "accessibility": "Accessibility",
+      "performance": "Performance",
+      "international": "International, several languages",
+      "rendering": "Server rendering, SEO",
+      "ecommerce": "E-commerce",
+      "finance": "Banking, insurance",
+      "security": "Security",
+      "threeD": "3D",
+      "mobile": "Native mobile"
+    }
   }
 }

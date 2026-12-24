@@ -40,6 +40,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/cv.page').then((m) => m.CvPage),
       },
       {
+        path: 'match',
+        data: { titleKey: 'nav.match' },
+        loadComponent: () => import('./pages/match.page').then((m) => m.MatchPage),
+      },
+      {
         path: '**',
         data: { titleKey: 'notFound.title' },
         loadComponent: () => import('./pages/not-found.page').then((m) => m.NotFoundPage),

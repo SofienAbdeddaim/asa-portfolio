@@ -15,7 +15,8 @@
     "menu": "Menu",
     "closeMenu": "Fermer le menu",
     "blog": "Blog",
-    "cv": "CV"
+    "cv": "CV",
+    "match": "Pour les recruteurs"
   },
   "language": {
     "label": "Langue",
@@ -70,7 +71,8 @@
     "years": "ans d'expérience",
     "missions": "missions",
     "tech": "technologies",
-    "now": "Actuellement"
+    "now": "Actuellement",
+    "match": "Collez votre offre d'emploi"
   },
   "about": {
     "title": "À propos",
@@ -213,5 +215,108 @@
   "console": {
     "hello": "Vous lisez la console ? On devrait se parler.",
     "hint": "Ouvrez la palette (Ctrl+K ou ⌘K) et tapez help."
+  },
+  "match": {
+    "title": "Collez votre offre. Le site se range autour d'elle.",
+    "lead": "Chaque mot de l'offre est comparé à mon parcours. Ce qui correspond est prouvé par mes missions et mes projets, ce qui manque est dit aussi.",
+    "privacy": "L'analyse se fait dans votre navigateur : l'offre n'est envoyée nulle part et n'est pas gardée.",
+    "label": "Texte de l'offre (français, anglais ou arabe)",
+    "placeholder": "Collez ici l'annonce complète…",
+    "analyze": "Analyser l'offre",
+    "trySample": "Essayer avec une offre d'exemple",
+    "sampleTag": "Offre d'exemple, fictive",
+    "again": "Coller une autre offre",
+    "nothing": "Aucun sujet reconnu dans ce texte. Essayez avec l'annonce complète.",
+    "waitingTitle": "En attente d'une offre",
+    "waitingBody": "Les sujets reconnus viendront se poser ici.",
+    "reading": "Lecture de l'offre…",
+    "spotted": {
+      "zero": "{{count}} passages repérés",
+      "one": "{{count}} passage repéré",
+      "two": "{{count}} passages repérés",
+      "few": "{{count}} passages repérés",
+      "many": "{{count}} passages repérés",
+      "other": "{{count}} passages repérés"
+    },
+    "points": {
+      "zero": "sujets",
+      "one": "sujet",
+      "two": "sujets",
+      "few": "sujets",
+      "many": "sujets",
+      "other": "sujets"
+    },
+    "ofOffer": "de l'offre",
+    "foundTitle": {
+      "zero": "{{count}} sujets de l'offre se retrouvent dans mon parcours",
+      "one": "{{count}} sujet de l'offre se retrouve dans mon parcours",
+      "two": "{{count}} sujets de l'offre se retrouvent dans mon parcours",
+      "few": "{{count}} sujets de l'offre se retrouvent dans mon parcours",
+      "many": "{{count}} sujets de l'offre se retrouvent dans mon parcours",
+      "other": "{{count}} sujets de l'offre se retrouvent dans mon parcours"
+    },
+    "noneFound": "Peu de points communs avec mon parcours",
+    "missingCount": {
+      "zero": "{{count}} n'y sont pas, c'est dit plus bas.",
+      "one": "{{count}} n'y est pas, c'est dit plus bas.",
+      "two": "{{count}} n'y sont pas, c'est dit plus bas.",
+      "few": "{{count}} n'y sont pas, c'est dit plus bas.",
+      "many": "{{count}} n'y sont pas, c'est dit plus bas.",
+      "other": "{{count}} n'y sont pas, c'est dit plus bas."
+    },
+    "noneMissing": "Rien de l'offre ne manque à mon parcours.",
+    "score": "Correspondance avec l'offre : {{score}} %",
+    "proofTitle": "Ce que vous cherchez, où je l'ai fait",
+    "also": "Et aussi :",
+    "inSkills": "dans mes compétences",
+    "missingTitle": "Pas dans mon parcours :",
+    "missingBody": "Je préfère le dire tout de suite, on peut en parler.",
+    "copy": "Copier ce résumé",
+    "copied": "Résumé copié.",
+    "copyFailed": "Le navigateur a refusé la copie.",
+    "summaryIntro": "Pourquoi {{name}} pour cette offre :",
+    "listTitle": "Mon parcours",
+    "listTitleRanked": "Mon parcours, rangé pour cette offre",
+    "listLead": "Mes missions et mes projets, dans l'ordre du site.",
+    "listLeadRanked": "Les plus proches de l'offre remontent en premier.",
+    "inCommon": {
+      "zero": "{{count}} en commun",
+      "one": "{{count}} en commun",
+      "two": "{{count}} en commun",
+      "few": "{{count}} en commun",
+      "many": "{{count}} en commun",
+      "other": "{{count}} en commun"
+    },
+    "kind": {
+      "experience": "Mission",
+      "project": "Projet"
+    },
+    "description": "Collez une offre d'emploi : le site la compare à mon parcours, dans votre navigateur, et montre ce qui correspond et ce qui manque.",
+    "sample": "Tech Lead Front-end Angular (H/F), Paris, hybride\n\nDans une équipe produit e-commerce internationale, vous encadrez 5 développeurs et menez les revues de code.\n\nStack : Angular, TypeScript, RxJS / NgRx, monorepo Nx, micro frontends avec Module Federation.\n\nVous portez la qualité : tests end-to-end (Playwright), accessibilité RGAA, performance (Core Web Vitals).\n\nEnvironnement : CI/CD GitHub Actions, Docker, Kubernetes, hébergement AWS. API en GraphQL.\n\nMéthode Agile Scrum. Un plus : l'IA générative (Copilot, agents IA) dans le cycle de dev.",
+    "topics": {
+      "microFrontends": "Micro frontends",
+      "monorepo": "Monorepo",
+      "designSystem": "Design system",
+      "lead": "Encadrer une équipe",
+      "codeReview": "Revues de code",
+      "architecture": "Architecture",
+      "microservices": "Microservices",
+      "rest": "API REST",
+      "events": "Échanges par événements",
+      "databases": "Bases de données",
+      "ci": "CI/CD",
+      "ai": "IA dans le développement",
+      "agile": "Agile, Scrum",
+      "tests": "Tests automatisés",
+      "accessibility": "Accessibilité",
+      "performance": "Performance",
+      "international": "International, plusieurs langues",
+      "rendering": "Rendu serveur, SEO",
+      "ecommerce": "E-commerce",
+      "finance": "Banque, assurance",
+      "security": "Sécurité",
+      "threeD": "3D",
+      "mobile": "Mobile natif"
+    }
   }
 }

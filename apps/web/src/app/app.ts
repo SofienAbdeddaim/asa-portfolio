@@ -120,7 +120,9 @@ export class App {
         },
       }));
 
-      const pages = this.store.hasPosts() ? (['blog', 'cv'] as const) : (['cv'] as const);
+      const pages = this.store.hasPosts()
+        ? (['blog', 'cv', 'match'] as const)
+        : (['cv', 'match'] as const);
       const pageCommands: Command[] = pages.map((id) => ({
         id: `go-${id}`,
         label: t('commands.goTo', { section: t(`nav.${id}`) }),

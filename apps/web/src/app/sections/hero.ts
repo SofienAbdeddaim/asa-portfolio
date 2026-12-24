@@ -89,6 +89,9 @@ interface Fact {
                 <app-icon name="arrow" [mirror]="true" class="btn-arrow" />
               </button>
               <a appButton [routerLink]="['/', locale(), 'cv']">{{ 'hero.cv' | transloco }}</a>
+              <a appButton class="btn-ghost" [routerLink]="['/', locale(), 'match']">
+                {{ 'hero.match' | transloco }}
+              </a>
             </div>
           </div>
 
