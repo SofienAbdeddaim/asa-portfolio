@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.10.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.9.0...v1.10.0) (2026-12-24)
+
+
+### Features
+
+* **web:** explore the career as a 3D galaxy ([#62](https://github.com/SofienAbdeddaim/asa-portfolio/issues/62)) ([d0a40df](https://github.com/SofienAbdeddaim/asa-portfolio/commit/d0a40df2c230066f6a94b774824f702235a090ab))
+* **web:** let recruiters paste a job offer and see how it matches ([#58](https://github.com/SofienAbdeddaim/asa-portfolio/issues/58)) ([41e6b75](https://github.com/SofienAbdeddaim/asa-portfolio/commit/41e6b75843691fad94dda0200a339ed3f94ae9dd))
+* **web:** recognize AI agent practices in pasted job offers ([#60](https://github.com/SofienAbdeddaim/asa-portfolio/issues/60)) ([2d9b7ee](https://github.com/SofienAbdeddaim/asa-portfolio/commit/2d9b7ee5f365012f82aefed868860a2090f7ea62))
+
 ## [1.9.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.8.1...v1.9.0) (2026-12-24)
 
 
