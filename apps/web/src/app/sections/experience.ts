@@ -5,6 +5,7 @@ import { resolveLocalized } from '@asa/shared';
 import { formatDate } from '../core/locale';
 import { LocalizedPipe } from '../core/localized.pipe';
 import { Reveal } from '../core/reveal.directive';
+import { GalaxyService } from '../core/galaxy';
 import { Icon } from '../shared/ui/icon';
 
 @Component({
@@ -14,9 +15,15 @@ import { Icon } from '../shared/ui/icon';
   template: `
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="container-page section-grid">
-        <h2 id="experience-title" class="eyebrow self-start lg:sticky lg:top-24">
-          {{ 'experience.title' | transloco }}
-        </h2>
+        <div class="self-start lg:sticky lg:top-24">
+          <h2 id="experience-title" class="eyebrow">
+            {{ 'experience.title' | transloco }}
+          </h2>
+          <button type="button" class="btn btn-ghost mt-4 min-h-11" (click)="galaxy.show()">
+            <app-icon name="star" class="size-4" />
+            {{ 'galaxy.explore' | transloco }}
+          </button>
+        </div>
 
         <div class="timeline">
           <span class="timeline-rail" aria-hidden="true"></span>
@@ -85,6 +92,7 @@ export class Experience {
   readonly locale = input.required<Locale>();
 
   private readonly transloco = inject(TranslocoService);
+  protected readonly galaxy = inject(GalaxyService);
 
   protected period(item: ExperienceEntry): string {
     const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short' };

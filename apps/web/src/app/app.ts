@@ -18,11 +18,13 @@ import { LANGUAGE_NAMES } from './layout/language-switcher';
 import { SiteHeader } from './layout/site-header';
 import { Xray } from './layout/xray';
 import { XrayService } from './core/xray';
+import { GalaxyService } from './core/galaxy';
+import { Galaxy } from './layout/galaxy';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, TranslocoPipe, SiteHeader, CommandPalette, Xray, ArabicFonts],
+  imports: [RouterOutlet, TranslocoPipe, SiteHeader, CommandPalette, Xray, Galaxy, ArabicFonts],
   host: { '(document:keydown)': 'onKeydown($event)' },
   template: `
     @if (locale.direction() === 'rtl') {
@@ -69,6 +71,12 @@ import { XrayService } from './core/xray';
 
       <app-command-palette />
       <app-xray />
+      <!-- The career galaxy (ADR 28) is fetched only when a visitor first opens it. -->
+      @if (galaxy.requested()) {
+        @defer (on immediate) {
+          <app-galaxy />
+        }
+      }
     }
 
     <!-- Says that the language changed; page changes are announced by moving focus (RouteFocusService). -->
@@ -93,6 +101,7 @@ export class App {
   private readonly store = inject(ContentStore);
   private readonly theme = inject(ThemeService);
   private readonly xray = inject(XrayService);
+  protected readonly galaxy = inject(GalaxyService);
   protected readonly routeFocus = inject(RouteFocusService);
 
   constructor() {
@@ -158,6 +167,13 @@ export class App {
           keywords: 'dark light system',
           group: t('commands.group.appearance'),
           run: () => this.theme.cycle(),
+        },
+        {
+          id: 'galaxy',
+          label: t('galaxy.open'),
+          keywords: `galaxy galaxie 3d ${t('nav.experience')}`,
+          group: t('commands.group.appearance'),
+          run: () => this.galaxy.show(),
         },
         {
           id: 'xray',

@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CommandService, type Command } from '../core/command.service';
 import { XrayService } from '../core/xray';
+import { GalaxyService } from '../core/galaxy';
 import { ContentStore } from '../core/content.store';
 import { LocaleService } from '../core/locale.service';
 import { prefersReducedMotion } from '../core/motion';
@@ -183,6 +184,7 @@ export class CommandPalette {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly xray = inject(XrayService);
+  private readonly galaxy = inject(GalaxyService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   private readonly logView = viewChild<ElementRef<HTMLElement>>('logBox');
@@ -353,6 +355,12 @@ export class CommandPalette {
         this.contactTimer = setTimeout(() => {
           this.commands.hide();
           this.xray.show();
+        }, XRAY_DELAY_MS);
+      } else if (result.action === 'galaxy') {
+        // Same pause, then the palette gives way to the career galaxy (ADR 28).
+        this.contactTimer = setTimeout(() => {
+          this.commands.hide();
+          this.galaxy.show();
         }, XRAY_DELAY_MS);
       }
     });

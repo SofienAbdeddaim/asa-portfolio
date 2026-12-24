@@ -194,6 +194,7 @@
       "projects": "mes projets perso",
       "hire": "la bonne commande",
       "xray": "voir comment ce site est construit",
+      "galaxy": "explorer mon parcours en 3D",
       "clear": "vider l'écran",
       "exit": "fermer le terminal"
     },
@@ -212,7 +213,8 @@
       "vim": "Pour quitter : :q (on compatit).",
       "ngServe": "✔ Compilé. Ce site tourne déjà, vous êtes dessus."
     },
-    "xray": "Rayons X activés."
+    "xray": "Rayons X activés.",
+    "galaxy": "Ouverture de la galaxie du parcours…"
   },
   "console": {
     "hello": "Vous lisez la console ? On devrait se parler.",
@@ -251,6 +253,38 @@
       "languages": "langues, dont l'arabe",
       "decisions": "choix techniques écrits"
     }
+  },
+  "galaxy": {
+    "open": "Explorer mon parcours en 3D",
+    "explore": "Explorer en 3D",
+    "title": "Galaxie du parcours",
+    "hint": "Glisse pour tourner, pince pour zoomer, touche une étoile.",
+    "list": "Liste",
+    "close": "Fermer la galaxie",
+    "back": "Revenir à toute la galaxie",
+    "follow": "Suivre un fil à travers le temps",
+    "voyage": "Voyage dans le temps",
+    "stop": "Arrêter le voyage",
+    "overview": "Vue d’ensemble",
+    "today": "aujourd’hui",
+    "end": "Et la suite s’écrit ici.",
+    "previous": "Avant",
+    "next": "Après",
+    "techs": "Technologies",
+    "ai": "IA",
+    "thread": "{{name}} : {{count}} missions sur {{total}}, de {{from}} à {{to}}",
+    "threadOne": "{{name}} : depuis {{from}}, chez {{company}}",
+    "project": "Projet perso",
+    "offer": "Coller une offre",
+    "offerTitle": "Allumer la galaxie pour une offre",
+    "offerApply": "Allumer la galaxie",
+    "offerResult": "{{count}} missions sur {{total}} répondent à l’offre ({{score}} % de correspondance)",
+    "offerNone": "Aucun des sujets de l’offre n’apparaît dans ce parcours.",
+    "offerScore": "sujets de l’offre présents ici, sur {{total}}",
+    "offerFull": "Voir l’analyse complète",
+    "planetMany": "{{tech}} : utilisé dans {{count}} missions. Son fil s’allume.",
+    "planetOne": "{{tech}} : seulement chez {{company}}",
+    "offerClose": "Fermer"
   },
   "match": {
     "title": "Collez votre offre. Le site se range autour d'elle.",

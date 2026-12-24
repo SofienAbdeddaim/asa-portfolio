@@ -15,6 +15,7 @@ import { provideI18n } from './core/i18n';
 import { LocaleService } from './core/locale.service';
 import { PageTitleStrategy } from './core/page-title.strategy';
 import { XrayService } from './core/xray';
+import { GalaxyService } from './core/galaxy';
 
 // jsdom lacks modal <dialog> and scrollIntoView; real browsers provide both.
 beforeAll(() => {
@@ -50,6 +51,47 @@ async function setup(url: string, extra: Provider[] = [], content = CONTENT_FIXT
   };
   await go(url);
   return { fixture, el: fixture.nativeElement as HTMLElement, go };
+}
+
+/**
+ * jsdom has no canvas: the career galaxy (ADR 28) gets a 2D context whose methods do nothing and
+ * an animation loop driven by hand, so its scene runs in these tests.
+ */
+function stubCanvas() {
+  const frames: FrameRequestCallback[] = [];
+  const gradient = { addColorStop: () => undefined };
+  const context = new Proxy({} as Record<string | symbol, unknown>, {
+    get: (target, key) =>
+      key in target
+        ? target[key]
+        : key === 'createRadialGradient'
+          ? () => gradient
+          : () => undefined,
+    set: (target, key, value) => {
+      target[key] = value;
+      return true;
+    },
+  });
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context as never);
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe(): void {}
+      disconnect(): void {}
+    },
+  );
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+  vi.stubGlobal('cancelAnimationFrame', () => undefined);
+  let time = 0;
+  return {
+    run(count: number) {
+      for (let i = 0; i < count && frames.length; i++) frames.shift()!((time += 50));
+    },
+    restore() {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    },
+  };
 }
 
 describe('locale routing', () => {
@@ -153,6 +195,7 @@ describe('shell', () => {
       'lang-fr',
       'lang-ar',
       'theme',
+      'galaxy',
       'xray',
     ]);
     const label = (id: string) => commands.commands().find((c) => c.id === id)?.label;
@@ -402,6 +445,161 @@ describe('shell', () => {
       fixture.detectChanges();
       expect(commands.open()).toBe(false);
       expect(TestBed.inject(XrayService).open()).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens the career galaxy from the Experience section, lazily, and shows a star as text', async () => {
+    const canvas = stubCanvas();
+    try {
+      const { fixture, el } = await setup('/en');
+      const galaxy = TestBed.inject(GalaxyService);
+      expect(el.querySelector('app-galaxy')).toBeNull();
+      const button = [...el.querySelectorAll<HTMLButtonElement>('#experience button')].find((b) =>
+        b.textContent?.includes('Explore in 3D'),
+      );
+      expect(button).toBeDefined();
+      button!.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(galaxy.open()).toBe(true);
+      const dialog = el.querySelector<HTMLDialogElement>('dialog[aria-labelledby="galaxy-title"]')!;
+      expect(dialog.open).toBe(true);
+      expect(dialog.textContent).toContain('Career galaxy');
+
+      const list = [...dialog.querySelectorAll<HTMLButtonElement>('button')].find(
+        (b) => b.textContent?.trim() === 'List',
+      )!;
+      list.click();
+      fixture.detectChanges();
+      expect(list.getAttribute('aria-expanded')).toBe('true');
+      const items = [...dialog.querySelectorAll<HTMLButtonElement>('#galaxy-list button')];
+      expect(items[0]?.textContent).toContain('Example University');
+      items.find((b) => b.textContent?.includes('Example Corp'))!.click();
+      fixture.detectChanges();
+      const sheet = dialog.querySelector('section[aria-labelledby="galaxy-star-name"]')!;
+      expect(sheet.querySelector('h3')?.textContent).toContain('Example Corp');
+      expect(sheet.textContent).toContain('2021.01 – today');
+      expect(dialog.querySelector('#galaxy-list')).toBeNull();
+
+      canvas.run(40);
+      // The voyage visits every star, then opens the current mission.
+      sheet
+        .querySelector<HTMLButtonElement>('button[aria-label="Back to the whole galaxy"]')!
+        .click();
+      fixture.detectChanges();
+      [...dialog.querySelectorAll<HTMLButtonElement>('button')]
+        .find((b) => b.textContent?.includes('Travel through time'))!
+        .click();
+      fixture.detectChanges();
+      canvas.run(5);
+      fixture.detectChanges();
+      expect(dialog.textContent).toContain('Stop the journey');
+      canvas.run(400);
+      fixture.detectChanges();
+      expect(dialog.textContent).toContain('And the rest is written here.');
+
+      dialog.dispatchEvent(new Event('close'));
+      fixture.detectChanges();
+      expect(galaxy.open()).toBe(false);
+    } finally {
+      canvas.restore();
+    }
+  });
+
+  it('shows comets as projects and lights the galaxy for a pasted offer', async () => {
+    const canvas = stubCanvas();
+    try {
+      const { fixture, el } = await setup('/en');
+      TestBed.inject(GalaxyService).show();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      const dialog = el.querySelector<HTMLDialogElement>('dialog[aria-labelledby="galaxy-title"]')!;
+      const button = (name: string) =>
+        [...dialog.querySelectorAll<HTMLButtonElement>('button')].find(
+          (b) => b.textContent?.trim() === name,
+        )!;
+
+      // Personal projects are listed as comets and open their own sheet.
+      button('List').click();
+      fixture.detectChanges();
+      [...dialog.querySelectorAll<HTMLButtonElement>('#galaxy-list button')]
+        .find((b) => b.textContent?.includes('Example project'))!
+        .click();
+      fixture.detectChanges();
+      const comet = dialog.querySelector('section[aria-labelledby="galaxy-comet-name"]')!;
+      expect(comet.textContent).toContain('Personal project');
+      expect(comet.textContent).toContain('Live');
+      expect(comet.querySelector('a')?.getAttribute('href')).toBe('https://example.com/demo');
+      comet
+        .querySelector<HTMLButtonElement>('button[aria-label="Back to the whole galaxy"]')!
+        .click();
+      fixture.detectChanges();
+
+      // The offer panel reuses the /match sample and matching.
+      const chip = button('Paste a job offer');
+      expect(chip.getAttribute('aria-pressed')).toBe('false');
+      chip.click();
+      fixture.detectChanges();
+      const panel = dialog.querySelector('#galaxy-offer')!;
+      expect(panel.textContent).toContain('the offer is not sent anywhere');
+      button('Try a sample offer').click();
+      fixture.detectChanges();
+      expect(panel.querySelector('textarea')!.value).toContain('Angular');
+      button('Light up the galaxy').click();
+      fixture.detectChanges();
+      expect(dialog.querySelector('#galaxy-offer')).toBeNull();
+      expect(dialog.querySelector('.galaxy-caption')?.textContent).toMatch(
+        /\d of \d missions answer the offer \(\d+% match\)/,
+      );
+      expect(button('Paste a job offer').getAttribute('aria-pressed')).toBe('true');
+      expect(dialog.querySelector('a[href="/en/match"]')?.textContent).toContain('full analysis');
+
+      // A mission's sheet then says how many of the offer's topics it shows.
+      button('List').click();
+      fixture.detectChanges();
+      [...dialog.querySelectorAll<HTMLButtonElement>('#galaxy-list button')]
+        .find((b) => b.textContent?.includes('Example Corp'))!
+        .click();
+      fixture.detectChanges();
+      expect(dialog.textContent).toContain('topics of the offer shown here');
+
+      // Following a thread or tapping the chip again turns the offer off.
+      dialog
+        .querySelector<HTMLButtonElement>('button[aria-label="Back to the whole galaxy"]')!
+        .click();
+      fixture.detectChanges();
+      button('Paste a job offer').click();
+      fixture.detectChanges();
+      expect(button('Paste a job offer').getAttribute('aria-pressed')).toBe('false');
+      expect(dialog.querySelector('.galaxy-caption')).toBeNull();
+      canvas.run(20);
+    } finally {
+      canvas.restore();
+    }
+  });
+
+  it('opens the career galaxy from the galaxy terminal command', async () => {
+    vi.useFakeTimers();
+    try {
+      const { fixture, el } = await setup('/en');
+      const commands = TestBed.inject(CommandService);
+      commands.show();
+      fixture.detectChanges();
+      const input = el.querySelector<HTMLInputElement>('dialog input')!;
+      input.value = 'galaxie';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
+      fixture.detectChanges();
+      expect(el.querySelector('#palette-log')?.textContent).toContain('Opening the career galaxy');
+      vi.runAllTimers();
+      fixture.detectChanges();
+      expect(commands.open()).toBe(false);
+      expect(TestBed.inject(GalaxyService).open()).toBe(true);
     } finally {
       vi.useRealTimers();
     }

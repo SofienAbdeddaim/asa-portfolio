@@ -45,7 +45,7 @@ test('the localized not-found page is accessible', async ({ page }) => {
   await expectAccessible(page, '404 in Arabic');
 });
 
-test('open overlays are accessible: the command palette, the X-ray view and the mobile menu', async ({
+test('open overlays are accessible: the command palette, the X-ray view, the galaxy and the mobile menu', async ({
   page,
 }) => {
   await open(page, '/en', 'light');
@@ -69,6 +69,25 @@ test('open overlays are accessible: the command palette, the X-ray view and the 
   await expectAccessible(page, 'x-ray view');
   await page.keyboard.press('Escape');
   await expect(xray).toBeHidden();
+
+  // Career galaxy (ADR 28): a full-screen dialog, loaded on demand, with its list and detail sheet.
+  await page.getByRole('button', { name: 'Explore in 3D' }).click();
+  const galaxy = page.getByRole('dialog', { name: 'Career galaxy' });
+  await expect(galaxy).toBeVisible();
+  await expectAccessible(page, 'career galaxy');
+  await galaxy.getByRole('button', { name: 'List' }).click();
+  await galaxy.getByRole('navigation', { name: 'List' }).getByRole('button').last().click();
+  await expect(galaxy.getByRole('heading', { level: 3 })).toBeFocused();
+  await expectAccessible(page, 'career galaxy detail sheet');
+  await galaxy.getByRole('button', { name: 'Back to the whole galaxy' }).click();
+  await galaxy.getByRole('button', { name: 'Paste a job offer' }).click();
+  await galaxy.getByRole('button', { name: 'Try a sample offer' }).click();
+  await expectAccessible(page, 'career galaxy offer panel');
+  await galaxy.getByRole('button', { name: 'Light up the galaxy' }).click();
+  await expect(galaxy.getByText(/missions answer the offer/)).toBeVisible();
+  await expectAccessible(page, 'career galaxy lit for an offer');
+  await page.keyboard.press('Escape');
+  await expect(galaxy).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: /menu/i }).click();
