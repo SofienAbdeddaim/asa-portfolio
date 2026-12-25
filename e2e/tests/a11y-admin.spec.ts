@@ -13,6 +13,7 @@ const SECTIONS = [
   'certificates',
   'testimonials',
   'posts',
+  'audience',
 ];
 
 for (const section of SECTIONS) {

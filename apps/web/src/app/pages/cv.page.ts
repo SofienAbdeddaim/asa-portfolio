@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { resolveLocalized, type Experience } from '@asa/shared';
+import { AudienceService } from '../core/audience';
 import { ContentStore } from '../core/content.store';
 import { formatDate } from '../core/locale';
 import { LocaleService } from '../core/locale.service';
@@ -154,6 +155,7 @@ export class CvPage {
   protected readonly store = inject(ContentStore);
   protected readonly locale = inject(LocaleService);
   private readonly seo = inject(SeoService);
+  private readonly audience = inject(AudienceService);
   private readonly transloco = inject(TranslocoService);
 
   constructor() {
@@ -178,6 +180,7 @@ export class CvPage {
   }
 
   protected print(): void {
+    this.audience.action('cv-print');
     window.print();
   }
 

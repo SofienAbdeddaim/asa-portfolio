@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import { excludeThisBrowser } from '../core/audience';
 import { AdminApi, type AdminUser } from './admin-api';
 
 /** Who is signed in. The session itself lives in httpOnly cookies the browser manages. */
@@ -34,6 +35,8 @@ export class AuthStore {
   /** Called after a completed sign-in. */
   async signedIn(): Promise<void> {
     this._user.set(await this.api.me());
+    // The owner's own visits would drown the real ones in the audience counts (ADR 29).
+    excludeThisBrowser();
   }
 
   async signOut(): Promise<void> {

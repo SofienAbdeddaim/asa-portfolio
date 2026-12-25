@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
+import { AudienceModule } from './audience/audience.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { OriginGuard } from './common/origin.guard.js';
 import { AppThrottlerGuard } from './common/throttler.guard.js';
@@ -24,7 +25,12 @@ import { MediaModule } from './media/media.module.js';
             paths: ['req.headers.cookie', 'req.headers.authorization', 'res.headers["set-cookie"]'],
             censor: '[redacted]',
           },
-          autoLogging: { ignore: (req) => req.url?.endsWith('/health') ?? false },
+          // Health checks are noise; audience hits are not logged so no address sits next to them.
+          autoLogging: {
+            ignore: (req) =>
+              (req.url?.endsWith('/health') ?? false) ||
+              (req.url?.startsWith('/api/stats/') ?? false),
+          },
         },
       }),
     }),
@@ -37,6 +43,7 @@ import { MediaModule } from './media/media.module.js';
     AuthModule,
     ContentModule,
     MediaModule,
+    AudienceModule,
   ],
   controllers: [HealthController],
   providers: [

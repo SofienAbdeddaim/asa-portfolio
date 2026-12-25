@@ -14,6 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { AudienceService } from '../core/audience';
 import { ContentStore } from '../core/content.store';
 import { LocaleService } from '../core/locale.service';
 import { prefersReducedMotion } from '../core/motion';
@@ -306,6 +307,7 @@ export class MatchPage {
   protected readonly store = inject(ContentStore);
   protected readonly locale = inject(LocaleService);
   private readonly seo = inject(SeoService);
+  private readonly audience = inject(AudienceService);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
@@ -452,6 +454,8 @@ export class MatchPage {
     this.nothing.set(!result.hits.length);
     if (!result.hits.length) return;
 
+    // Only the fact that a real offer was compared is counted; its text never leaves the browser.
+    if (!this.isSample()) this.audience.action('offer');
     this.result.set(result);
     this.landed.set([]);
     this.lit.set(new Set());

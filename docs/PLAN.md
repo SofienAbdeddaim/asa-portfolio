@@ -20,6 +20,7 @@ Status legend: [x] done, [~] in progress, [ ] todo.
 - [x] X-ray mode: a quiet header button, a palette entry or the `xray` terminal command peels the first screen into content, components and design layers, each explained in one sentence (ADR 26)
 - [x] Recruiters paste a job offer on `/match`: known topics light up, the roles and projects re-sort by match, proof and gaps come from the content, all in the browser (ADR 27)
 - [x] The experience becomes a 3D galaxy to explore by touch: missions as stars, technologies as planets, threads that follow a technology through time and a time-travel tour, loaded only on demand (ADR 28)
+- [x] Cookieless audience measurement: anonymous daily counters of pages, features (CV, `/match`, galaxy, contact) and sources, read on a new Audience page in the back-office (ADR 29)
 
 ## Decisions pending
 

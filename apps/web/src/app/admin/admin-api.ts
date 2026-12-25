@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom, type Observable } from 'rxjs';
+import type { AudienceReport } from '@asa/shared';
 import type { Entity } from './resources';
 
 export interface AdminUser {
@@ -62,6 +63,10 @@ export class AdminApi {
   getProfile = () => call(this.http.get<Entity | null>('/api/admin/profile'));
   saveProfile = (body: Record<string, unknown>) =>
     call(this.http.put<Entity>('/api/admin/profile', body));
+
+  // ---- audience (ADR 29) ----------------------------------------------------------------------
+  audience = (days: number) =>
+    call(this.http.get<AudienceReport>('/api/admin/stats', { params: { days } }));
 
   // ---- media ---------------------------------------------------------------------------------
   upload(file: File): Promise<UploadedImage> {

@@ -153,7 +153,7 @@
     "body": "The private back-office is built in a later phase."
   },
   "footer": {
-    "note": "Designed and built with Angular, with no tracking.",
+    "note": "Designed and built with Angular. No cookies, no tracking: visits are only counted, anonymously.",
     "top": "Back to top"
   },
   "blog": {

@@ -153,7 +153,7 @@
     "body": "Le back-office privé est construit dans une phase ultérieure."
   },
   "footer": {
-    "note": "Conçu et développé avec Angular, sans aucun suivi.",
+    "note": "Conçu et développé avec Angular. Ni cookie ni pistage : les visites sont seulement comptées, de façon anonyme.",
     "top": "Retour en haut"
   },
   "blog": {
