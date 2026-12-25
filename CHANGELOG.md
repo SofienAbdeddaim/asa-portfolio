@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.10.1...v1.11.0) (2026-12-25)
+
+
+### Features
+
+* count visits without cookies (ADR 29) ([#66](https://github.com/SofienAbdeddaim/asa-portfolio/issues/66)) ([9206e8b](https://github.com/SofienAbdeddaim/asa-portfolio/commit/9206e8bf2f745fa3c0d233277e28afec924eff2f))
+
 ## [1.10.1](https://github.com/SofienAbdeddaim/asa-portfolio/compare/v1.10.0...v1.10.1) (2026-12-24)
 
 
