@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { Locale, Profile, Social } from '@asa/shared';
+import { AudienceService } from '../core/audience';
 import { Reveal } from '../core/reveal.directive';
 import { Button } from '../shared/ui/button';
 import { Icon, type IconName } from '../shared/ui/icon';
@@ -32,6 +33,7 @@ const SOCIAL: Record<Social['kind'], { label: string; icon: IconName }> = {
               <a
                 class="ltr-island inline-block font-display text-[clamp(1.4rem,3.6vw,2.25rem)] font-semibold break-all underline decoration-1 underline-offset-[6px] transition-[text-underline-offset,color] duration-300 hover:text-accent hover:underline-offset-[10px]"
                 [href]="'mailto:' + p.email"
+                (click)="contacted()"
                 >{{ p.email }}</a
               >
             </p>
@@ -61,6 +63,7 @@ const SOCIAL: Record<Social['kind'], { label: string; icon: IconName }> = {
                       <a
                         class="nav-link inline-flex min-h-11 items-center gap-2 font-semibold"
                         [href]="social.url"
+                        (click)="contacted()"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -83,6 +86,7 @@ export class Contact {
   readonly profile = input.required<Profile | null>();
   readonly locale = input<Locale>('en');
 
+  private readonly audience = inject(AudienceService);
   protected readonly copied = signal(false);
   protected readonly socials = computed(() =>
     (this.profile()?.socials ?? []).map((social) => ({ ...SOCIAL[social.kind], url: social.url })),
@@ -95,6 +99,12 @@ export class Contact {
       return; // Clipboard can be blocked; the address stays visible and selectable.
     }
     this.copied.set(true);
+    this.contacted();
     setTimeout(() => this.copied.set(false), 2500);
+  }
+
+  /** Counts that a way to get in touch was used (which one and the address are not sent). */
+  protected contacted(): void {
+    this.audience.action('contact');
   }
 }

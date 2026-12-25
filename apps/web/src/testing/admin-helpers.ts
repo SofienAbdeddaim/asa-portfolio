@@ -27,6 +27,7 @@ export function fakeAdminApi(): Methods {
     'getProfile',
     'saveProfile',
     'upload',
+    'audience',
   ] as const;
   return Object.fromEntries(
     names.map((name) => [name, vi.fn().mockResolvedValue(undefined)]),

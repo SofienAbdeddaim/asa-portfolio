@@ -26,6 +26,7 @@ Later sign-ins ask for the 6-digit code, or a recovery code ("Use a recovery cod
 - **Images.** "Upload image" accepts JPEG, PNG, WebP, GIF or AVIF up to 5 MB. They are resized (1600px wide at most), converted to WebP, and stripped of camera and location data.
 - **Blog posts and project descriptions use Markdown**: a toolbar for bold, italic, headings, lists, links and code, and a live preview next to the editor. Each language has its own tab.
 - **Delete** asks for confirmation and cannot be undone.
+- **Audience.** Visits per day, the pages and features recruiters use (CV, `/match`, the galaxy, contact links) and where visits came from, for 7, 30, 90 or 365 days. Counted without cookies or identifiers; robots, test browsers, visitors who ask not to be tracked and your own browser (from your first sign-in on it) are left out. The same page can count your browser again (ADR 29).
 
 ## If something goes wrong
 

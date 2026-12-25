@@ -23,6 +23,11 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () => import('./resource-edit.page').then((m) => m.ResourceEditPage),
       },
       {
+        path: 'audience',
+        title: 'Audience',
+        loadComponent: () => import('./audience.page').then((m) => m.AudiencePage),
+      },
+      {
         path: ':resource',
         title: 'Content',
         loadComponent: () => import('./resource-list.page').then((m) => m.ResourceListPage),

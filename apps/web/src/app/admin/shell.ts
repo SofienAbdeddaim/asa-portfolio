@@ -53,6 +53,17 @@ import { RESOURCES } from './resources';
           </ul>
         </nav>
 
+        <nav aria-label="Insights" class="mt-4 border-t-2 border-ink pt-4">
+          <a
+            class="flex min-h-11 items-center whitespace-nowrap rounded-md px-3 font-semibold text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg"
+            routerLink="/admin/audience"
+            routerLinkActive
+            #audienceLink="routerLinkActive"
+            [attr.aria-current]="audienceLink.isActive ? 'page' : null"
+            >Audience</a
+          >
+        </nav>
+
         <div class="mt-4 border-t-2 border-ink pt-4">
           <p class="truncate text-sm text-muted" [title]="auth.user()?.email ?? ''">
             {{ auth.user()?.email }}

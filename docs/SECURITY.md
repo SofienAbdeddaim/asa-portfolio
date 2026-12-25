@@ -12,7 +12,7 @@ What is protected, from whom, how, and what is knowingly left open. The reasonin
 | The secrets (JWT key, encryption key, database and deploy credentials) | anyone who reads a repository, a log, or a leaked database | account takeover; a malicious deployment                  |
 | Availability of the site                                               | anyone with a script                                       | the pages are static, so a flood only hurts the API       |
 
-There is no payment data, no visitor accounts and no personal data about visitors: the site sets no cookie for them and runs no analytics.
+There is no payment data, no visitor accounts and no personal data about visitors: the site sets no cookie for them and stores nothing on their device. Audience is measured with anonymous daily counters only, with no identifier, address or user agent kept (ADR 29).
 
 ## How the pieces are exposed
 
@@ -52,7 +52,8 @@ Only two things are reachable from the internet: the static site, and the API (t
 - **CI:** third-party actions pinned to a commit; least-privilege tokens; the Netlify token reaches only the publish step, not installs or builds; pull requests from forks never run with secrets; deployment only follows a green CI on `main`.
 - **Scanning on every change and weekly:** Semgrep static analysis (it caught a real weakness in the encryption helper during Phase 7), `pnpm audit` (production dependencies block, others are reported), a secret scan of the whole history, and a scan of the API container image for HIGH and CRITICAL findings. While the repository is public, CodeQL and dependency review run as well (GitHub charges for them on private repositories).
 - **Container:** non-root user, no package managers, OS packages patched at build, health check, fails closed on missing configuration.
-- **Logs** redact cookies and authorization headers, and never contain bodies.
+- **Logs** redact cookies and authorization headers, and never contain bodies. Audience hits are not logged at all.
+- **Audience counters** accept only names from fixed lists, refuse other origins and extra fields, are rate limited (30 a minute per address) and expire after 400 days (ADR 29).
 
 ## How it is checked
 
@@ -60,6 +61,7 @@ Only two things are reachable from the internet: the static site, and the API (t
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Lockouts, replay, recovery codes, session rules               | `apps/api/test/auth.service.spec.ts`, `auth.http.spec.ts`                                                  |
 | Validation, sanitizing, no-store, origin check                | `apps/api/test/*.http.spec.ts`, `common.spec.ts`, and the black-box probes in `e2e/tests/security.spec.ts` |
+| Audience counters keep nothing about the caller               | `apps/api/test/audience.http.spec.ts`, `apps/web` unit tests (`core/audience.spec.ts`)                     |
 | Hostile uploads are refused                                   | `e2e/tests/security-admin.spec.ts`                                                                         |
 | Cookies are `httpOnly`, strict and scoped, nothing in storage | `e2e/tests/auth.spec.ts`, `security-admin.spec.ts`                                                         |
 | Scripts in Markdown never run                                 | `e2e/tests/admin.spec.ts`, `public.spec.ts`, `apps/web` unit tests                                         |

@@ -27,6 +27,7 @@ export function configureApp(app: INestApplication, env: Env): void {
   app.use(mongoSanitizeMiddleware);
   app.use('/api/auth', noStore);
   app.use('/api/admin', noStore);
+  app.use('/api/stats', noStore);
 
   app.setGlobalPrefix('api');
   app.enableCors({ origin: new URL(env.CORS_ORIGIN).origin, credentials: true });

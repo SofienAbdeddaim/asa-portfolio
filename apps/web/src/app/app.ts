@@ -8,6 +8,7 @@ import { LOCALES } from '@asa/shared';
 import { CommandService, type Command } from './core/command.service';
 import { ContentStore } from './core/content.store';
 import { LocaleService } from './core/locale.service';
+import { AudienceService } from './core/audience';
 import { RouteFocusService } from './core/route-focus.service';
 import { goToSection } from './core/sections';
 import { ScrollService } from './core/scroll.service';
@@ -107,6 +108,7 @@ export class App {
   constructor() {
     inject(ScrollService).start();
     this.routeFocus.start();
+    inject(AudienceService).start();
     if (isPlatformBrowser(inject(PLATFORM_ID))) this.greetConsole();
 
     // Labels are translated, so the shell's commands are rebuilt whenever translations load. They
