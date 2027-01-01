@@ -13,8 +13,8 @@
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.4",
-    "chrome-launcher": "^1.2.2",
-    "lighthouse": "^13.6.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.9.1",
     "mongodb": "^7.7.0",
     "otpauth": "^9.6.0"
   }
